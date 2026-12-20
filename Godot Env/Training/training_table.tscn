@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://table.gd" id="1"]
+[ext_resource type="Script" path="res://training/training_agent.gd" id="2"]
+
+[node name="Simulation" type="Node2D"]
+script = ExtResource("1")
+left_control = 2
+right_control = 3
+goal_pause = 0.0
+print_goals = false
+
+[node name="LeftAgent" type="Node2D" parent="."]
+script = ExtResource("2")
+side = 0
+reset_after = 1000000
+
+[node name="RightAgent" type="Node2D" parent="."]
+script = ExtResource("2")
+side = 1
+reset_after = 1000000
