@@ -1,0 +1,17 @@
+V9: the conceding side serves (table.gd)
+
+After a goal the puck starts on the half of the side that CONCEDED that goal (not on the overall score), 40-60 px past the
+centre line, out of the winner's reach. Lengthwise it is never at the centre. Sideways (across the table's width) it has a
+small random offset (+-30 px) and a slow random drift (up to 4% of the puck's top speed); the drift is sideways only, so the
+puck never creeps toward the centre line. With no goal behind the round (the very first round, a timeout, a lost puck) nobody
+conceded, so a random side is picked.
+
+Exports on the table (editable in Godot): loser_serves (true), serve_offset (50), serve_y_error (30), serve_drift (0.04).
+loser_serves = false gives the old exact-centre kickoff back.
+
+With --serve_random (training only): 40% of rounds (random_frac) are fully random mid-game states by design (puck anywhere,
+usually moving). Of the other rounds, near_frac (50%) use a wider serve spot, still on the conceding side. Without
+--serve_random every round is the plain conceding-side serve.
+
+Re-export the game and re-create the Kaggle dataset. The serve is also used in evaluation, so panel numbers from runs made
+with the old export are not directly comparable.

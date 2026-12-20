@@ -1,0 +1,26 @@
+NEW GODOT OPTIONS (all off by default: the old export keeps working; they only matter after you re-export)
+
+Replace these three files in your Godot project (same folders), then export the game again as you did before
+and re-create your Kaggle game dataset:
+    table.gd, mallet.gd         varied training starts (serve_random, random_frac, near_frac), moving mallets in random starts
+    training/training_agent.gd   recovery reward (w_guard, approach term fades out with it) and observation history (obs_history)
+    training/train_manager.gd    reads the switches, plus a new "idle" opponent
+
+Switch them on from the notebook, not in Godot:
+    --serve_random      varied training starts. 40% (--random_frac) start from a FULLY random mid-game state: puck anywhere
+                        (moving 80% of the time), both mallets anywhere on their own half (moving 60% of the time). Of the remaining starts 50%
+                        (--near_frac) have the puck near the centre (still or drifting); the rest are the normal centre kickoff.
+                        Training only: evaluation always uses the normal kickoff.
+    --guard_reward 0.3  recovery shaping: while the puck is on the opponent's half, be close to the point guarding your goal.
+                        The approach reward now fades out over the same stretch, so the two no longer cancel each other.
+    --obs_history       the model also sees the previous decision step (24 inputs instead of 12)
+
+Models trained with --obs_history need the 24-input game for evaluation and the new ai_player.gd for playing.
+
+TABLES: no scene change needed. training/train.tscn already has 8 tables per Godot process, so with --n_parallel 3 the
+learner sees 24 tables, which is enough for the big PPO rollouts (the training log prints "learner tables: N").
+More tables would only add CPU load; fewer than 16 in total is what the log warns about.
+
+mallet.gd: request_reset() now takes an optional velocity, so random mid-game starts can have moving mallets.
+Copy the five files into your project: table.gd, mallet.gd (project root) and training/training_agent.gd,
+training/train_manager.gd (training folder). They were built on top of your v7 files, so nothing else changes.
