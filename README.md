@@ -50,6 +50,4 @@ Training from 5M to 10M steps helped: for seed 0, the 10M model beat its own 5M 
 
 *Demo video coming soon.*
 
-## License
 
-Add a license (for example MIT) and a `LICENSE` file.
