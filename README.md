@@ -39,15 +39,5 @@ Win / loss rate of the final policy against fixed opponents (deterministic actio
 
 Training from 5M to 10M steps helped: for seed 0, the 10M model beat its own 5M version 64.3% / 26.7% / 9.0% (win / loss / draw) over 720 games.
 
-## Demo
-
-<!--
-  Add your demo video here, then delete this comment.
-  GitHub upload: edit this README on github.com and drag your .mp4 into the editor; it inserts a
-  https://github.com/user-attachments/assets/... link that plays inline.
-  YouTube: [![Watch the demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
--->
-
-*Demo video coming soon.*
 
 
